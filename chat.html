@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Mayiluu Chat 💬</title>
+
+<style>
+
+body{
+margin:0;
+background:#111;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+font-family:Arial;
+}
+
+/* PHONE */
+
+.phone{
+width:380px;
+height:700px;
+background:url("chatbg.jpg");
+background-size:cover;
+border-radius:25px;
+overflow:hidden;
+box-shadow:0 0 30px rgba(0,0,0,0.7);
+display:flex;
+flex-direction:column;
+}
+
+/* HEADER */
+
+.header{
+background:#075e54;
+color:white;
+padding:12px;
+display:flex;
+align-items:center;
+}
+
+.dp{
+width:40px;
+height:40px;
+border-radius:50%;
+background:url("mayiluu.jpg");
+background-size:cover;
+margin-right:10px;
+}
+
+.status{
+font-size:12px;
+opacity:0.8;
+}
+
+/* CHAT */
+
+.chat{
+flex:1;
+padding:15px;
+overflow-y:auto;
+}
+
+.msg{
+padding:10px 15px;
+margin:10px;
+border-radius:10px;
+max-width:250px;
+width:fit-content;
+display:none;
+position:relative;
+}
+
+.me{
+background:#dcf8c6;
+margin-left:auto;
+}
+
+.her{
+background:white;
+}
+
+/* TICKS */
+
+.tick{
+font-size:11px;
+margin-left:5px;
+color:gray;
+}
+
+/* TYPING */
+
+.typing{
+display:none;
+background:white;
+padding:10px;
+border-radius:10px;
+width:60px;
+margin:10px;
+}
+
+.dot{
+height:6px;
+width:6px;
+background:#999;
+border-radius:50%;
+display:inline-block;
+animation:blink 1.4s infinite;
+}
+
+.dot:nth-child(2){animation-delay:0.2s;}
+.dot:nth-child(3){animation-delay:0.4s;}
+
+@keyframes blink{
+0%{opacity:0.2;}
+50%{opacity:1;}
+100%{opacity:0.2;}
+}
+
+/* INPUT BOX */
+
+.inputBox{
+display:flex;
+padding:10px;
+background:#eee;
+}
+
+.inputBox input{
+flex:1;
+padding:10px;
+border:none;
+border-radius:20px;
+outline:none;
+}
+
+.inputBox button{
+margin-left:10px;
+padding:10px 15px;
+border:none;
+background:#25d366;
+color:white;
+border-radius:20px;
+cursor:pointer;
+}
+
+/* SURPRISE BUTTON */
+
+#surprise{
+display:none;
+margin:10px auto;
+padding:10px 20px;
+border:none;
+background:#25d366;
+color:white;
+font-size:18px;
+border-radius:10px;
+cursor:pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="phone">
+
+<audio id="sendSound" src="WhatsApp-Sending-Message-Sound-Effect.mp3"></audio>
+<audio id="receiveSound" src="incoming-message-online-whatsapp.mp3"></audio>
+
+<div class="header">
+
+<div class="dp"></div>
+
+<div>
+<div>Mayiluu 💖</div>
+<div class="status" id="status">online</div>
+</div>
+
+</div>
+
+<div class="chat" id="chat">
+
+<div class="msg me">Hii Mayiluu 💖 <span class="tick">✓</span></div>
+
+<div class="typing" id="typing">
+<span class="dot"></span>
+<span class="dot"></span>
+<span class="dot"></span>
+</div>
+
+<div class="msg her">Hii Kutty 😄</div>
+
+<div class="msg me">Unakku oru surprise irukku... <span class="tick">✓</span></div>
+
+<div class="msg her">Enna surprise? 🤨</div>
+
+<div class="msg me">Love u sollu appo tha.. 😅 <span class="tick">✓</span></div>
+
+</div>
+
+<button id="surprise">Type Love u kutty to Continue 💝</button>
+
+<div class="inputBox">
+<input type="text" id="loveInput" placeholder="Type message...">
+<button onclick="sendMsg()">Send</button>
+</div>
+
+</div>
+
+<script>
+
+var msgs=document.querySelectorAll(".msg");
+var typing=document.getElementById("typing");
+var chat=document.getElementById("chat");
+
+var sendSound=document.getElementById("sendSound");
+var receiveSound=document.getElementById("receiveSound");
+
+var status=document.getElementById("status");
+
+var i=0;
+
+/* enable sound */
+
+document.body.addEventListener("click",function(){
+sendSound.play().then(()=>{sendSound.pause(); sendSound.currentTime=0;});
+receiveSound.play().then(()=>{receiveSound.pause(); receiveSound.currentTime=0;});
+},{once:true});
+
+function scrollChat(){
+chat.scrollTop=chat.scrollHeight;
+}
+
+function showMsg(){
+
+if(i<msgs.length){
+
+if(msgs[i].classList.contains("her")){
+
+status.innerText="typing...";
+typing.style.display="block";
+scrollChat();
+
+setTimeout(function(){
+
+typing.style.display="none";
+status.innerText="online";
+
+msgs[i].style.display="block";
+receiveSound.play();
+
+scrollChat();
+
+i++;
+
+setTimeout(showMsg,1300);
+
+},1500);
+
+}
+
+else{
+
+msgs[i].style.display="block";
+sendSound.play();
+
+scrollChat();
+
+/* tick animation */
+
+var tick=msgs[i].querySelector(".tick");
+
+if(tick){
+setTimeout(()=>{tick.innerText="✓✓";},1000);
+setTimeout(()=>{tick.style.color="blue";},2000);
+}
+
+i++;
+
+setTimeout(showMsg,1300);
+
+}
+
+}
+
+else{
+
+document.getElementById("surprise").style.display="block";
+
+}
+
+}
+
+showMsg();
+
+/* INPUT CHECK */
+
+function sendMsg(){
+
+var text=document.getElementById("loveInput").value.toLowerCase().trim();
+
+if(text=="love u kutty"){
+
+window.location.href="fackcall.html";
+
+}else{
+
+alert("Correct ah sollu 😜 'Love u kuty' nu type pannu");
+
+}
+
+}
+
+</script>
+
+</body>
+</html>

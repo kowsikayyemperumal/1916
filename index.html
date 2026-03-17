@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Loading Love...</title>
+
+<style>
+
+body{
+background:black;
+color:white;
+font-family:monospace;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+flex-direction:column;
+overflow:hidden;
+}
+
+#text{
+font-size:30px;
+margin-bottom:20px;
+}
+
+#sub{
+font-size:18px;
+color:#ff4d6d;
+}
+
+/* HEART ANIMATION */
+
+.heart{
+position:absolute;
+color:red;
+font-size:20px;
+animation:float 4s linear infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(100vh); opacity:1;}
+100%{transform:translateY(-10vh); opacity:0;}
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div id="text"></div>
+<div id="sub"></div>
+
+<script>
+
+var messages=[
+"Mayiluu is typing... 💬",
+"Checking love connection ❤️",
+"Loading cute memories 📸",
+"Preparing surprise for Mayiluu 💖"
+];
+
+var i=0;
+var j=0;
+
+function typing(){
+
+if(j < messages[i].length){
+
+document.getElementById("text").innerHTML += messages[i].charAt(j);
+j++;
+
+setTimeout(typing,80);
+
+}
+else{
+
+setTimeout(function(){
+
+document.getElementById("text").innerHTML="";
+j=0;
+i++;
+
+if(i < messages.length){
+
+typing();
+
+}else{
+
+document.getElementById("sub").innerHTML="Surprise Ready 😎";
+
+setTimeout(function(){
+window.location.href="chat.html";
+},2000);
+
+}
+
+},1000);
+
+}
+
+}
+
+typing();
+
+/* HEARTS */
+
+function createHeart(){
+
+var heart=document.createElement("div");
+
+heart.classList.add("heart");
+
+heart.innerHTML="💖";
+
+heart.style.left=Math.random()*100+"vw";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},4000);
+
+}
+
+setInterval(createHeart,300);
+
+</script>
+
+</body>
+</html>

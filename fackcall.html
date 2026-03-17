@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Incoming Call</title>
+
+<style>
+
+body{
+margin:0;
+background:black;
+color:white;
+font-family:Arial;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+flex-direction:column;
+text-align:center;
+}
+
+/* PROFILE */
+
+.dp{
+width:150px;
+height:150px;
+border-radius:50%;
+background:url("IMG-20260113-WA0022.jpg");
+background-size:cover;
+border:5px solid white;
+margin-bottom:20px;
+animation:pulse 1.5s infinite;
+}
+
+@keyframes pulse{
+0%{box-shadow:0 0 0 0 rgba(255,255,255,0.6);}
+70%{box-shadow:0 0 0 40px rgba(255,255,255,0);}
+100%{box-shadow:0 0 0 0 rgba(255,255,255,0);}
+}
+
+/* NAME */
+
+.name{
+font-size:32px;
+margin-bottom:10px;
+}
+
+.status{
+opacity:0.8;
+margin-bottom:60px;
+}
+
+/* BUTTON AREA */
+
+.btns{
+display:flex;
+gap:80px;
+}
+
+button{
+width:90px;
+height:90px;
+border-radius:50%;
+border:none;
+font-size:16px;
+cursor:pointer;
+color:white;
+}
+
+.accept{
+background:#4CAF50;
+}
+
+.reject{
+background:#f44336;
+}
+
+/* SWIPE BAR */
+
+.swipe{
+position:absolute;
+bottom:40px;
+width:250px;
+height:50px;
+background:rgba(255,255,255,0.2);
+border-radius:30px;
+display:flex;
+align-items:center;
+padding:5px;
+}
+
+.slider{
+width:45px;
+height:45px;
+background:white;
+border-radius:50%;
+cursor:pointer;
+}
+
+.text{
+position:absolute;
+width:100%;
+text-align:center;
+font-size:14px;
+opacity:0.8;
+}
+
+</style>
+</head>
+
+<body>
+
+<audio id="ring" src="Sidu Sidu Endralum.mp3" loop autoplay></audio>
+
+<div class="dp"></div>
+
+<div class="name">Mayiluu 💖</div>
+
+<div class="status">Incoming Call...</div>
+
+<div class="btns">
+
+<button class="reject" onclick="reject()">Reject</button>
+
+<button class="accept" onclick="accept()">Accept</button>
+
+</div>
+
+<div class="swipe">
+
+<div class="text">Swipe to accept</div>
+
+<div class="slider" id="slider"></div>
+
+</div>
+
+<script>
+
+var ring=document.getElementById("ring");
+
+/* autoplay fix */
+
+window.onload=function(){
+ring.play().catch(()=>{
+document.body.addEventListener("click",()=>{
+ring.play();
+});
+});
+}
+
+/* accept */
+
+function accept(){
+
+ring.pause();
+
+window.location.href="visit.html";
+
+}
+
+/* reject */
+
+function reject(){
+
+alert("Call reject panna koodathu 😜");
+
+}
+
+/* swipe system */
+
+var slider=document.getElementById("slider");
+
+var startX;
+
+slider.addEventListener("mousedown",function(e){
+
+startX=e.clientX;
+
+document.addEventListener("mousemove",move);
+
+});
+
+function move(e){
+
+var x=e.clientX-startX;
+
+if(x>0){
+
+slider.style.transform="translateX("+x+"px)";
+
+}
+
+if(x>180){
+
+accept();
+
+}
+
+}
+
+document.addEventListener("mouseup",function(){
+
+slider.style.transform="translateX(0)";
+
+document.removeEventListener("mousemove",move);
+
+});
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,82 @@
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  text-align: center;
+}
+
+/* Intro Page */
+.intro-body {
+  background: black;
+  color: white;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#typing {
+  font-size: 28px;
+  margin-bottom: 30px;
+}
+
+/* Love Page */
+.love-body {
+  background: linear-gradient(to right, #1a0026, #33004d);
+  color: white;
+  padding: 30px;
+}
+
+.photo {
+  width: 250px;
+  border-radius: 20px;
+  margin-top: 20px;
+  animation: fadeIn 3s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {opacity: 0;}
+  to {opacity: 1;}
+}
+
+.message {
+  font-size: 18px;
+  margin-top: 20px;
+  line-height: 1.6;
+}
+
+.btn {
+  padding: 12px 25px;
+  background: #ff4da6;
+  border: none;
+  color: white;
+  font-size: 16px;
+  border-radius: 30px;
+  cursor: pointer;
+  margin-top: 20px;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  background: #ff1a8c;
+  transform: scale(1.1);
+}
+.game-area {
+  display: none;
+  margin-top: 30px;
+  position: relative;
+  height: 300px;
+  border: 2px dashed white;
+  border-radius: 15px;
+  overflow: hidden;
+}
+
+.heart {
+  position: absolute;
+  font-size: 30px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.heart:hover {
+  transform: scale(1.3);
+}
